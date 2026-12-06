@@ -453,6 +453,13 @@ function solveCube(facelets) {
   } catch (e) {
     if (e !== BUDGET_OUT) throw e;
   }
+  // Safety net: replay the winning line on the cube and only keep it
+  // if it really solves it; a bug must cost a cube, never a bad answer.
+  if (best) {
+    const check = copyCube(cube);
+    for (const m of best) doMove(check, m);
+    if (!solved(check)) return null;
+  }
   return best;
 }
 
